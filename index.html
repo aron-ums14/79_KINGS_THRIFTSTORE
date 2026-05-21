@@ -1,76 +1,209 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>79 KINGS | Streetwear Thrift</title>
-    <link rel="stylesheet" href="style.css">
-
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Customizing Tailwind Configuration for Brand Colors/Fonts -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: '#ff4500', // A punchy orange-red for accents
+                    }
+                }
+            }
+        }
+    </script>
 </head>
-<body>
+<body class="bg-zinc-950 text-gray-100 font-sans antialiased selection:bg-brand selection:text-white">
 
-    <header>
-        <nav>
-            <div class="logo">79 KINGS</div>
-            <ul class="nav-links">
-                <li><a href="index.html" class="active">Home</a></li>
-                <li><a href="about.html">About</a></li>
-                <li><a href="product.html">Products</a></li>
-                <li><a href="service.html" class="active">Services</a></li>
+   <!-- NAVIGATION -->
+    <header class="fixed w-full top-0 z-50 bg-zinc-950/80 backdrop-blur-md border-b border-zinc-800">
+        <nav class="max-w-7xl mx-auto px-6 lg:px-8 py-4 flex justify-between items-center">
+            <div class="text-2xl font-black tracking-tighter text-white">
+                <a href="index.html">79 KINGS<span class="text-brand">.</span></a>
+            </div>
+            
+            <!-- Desktop Menu -->
+            <ul class="hidden md:flex space-x-8 font-medium text-sm tracking-wide text-gray-400">
+                <li><a href="index.html" class="nav-link hover:text-white transition-colors" data-page="index.html">HOME</a></li>
+                <li><a href="about.html" class="nav-link hover:text-white transition-colors" data-page="about.html">ABOUT</a></li>
+                <li><a href="product.html" class="nav-link hover:text-white transition-colors" data-page="product.html">PRODUCTS</a></li>
+                <li><a href="service.html" class="nav-link hover:text-white transition-colors" data-page="service.html">SERVICES</a></li>
             </ul>
+
+            <!-- Mobile Menu Hamburger Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-white focus:outline-none">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
         </nav>
+
+        <!-- Mobile Menu Dropdown (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-zinc-950 border-b border-zinc-800 absolute w-full">
+            <ul class="flex flex-col px-6 py-4 space-y-4 font-medium text-sm tracking-wide text-gray-400">
+                <li><a href="index.html" class="nav-link block hover:text-white transition-colors" data-page="index.html">HOME</a></li>
+                <li><a href="about.html" class="nav-link block hover:text-white transition-colors" data-page="about.html">ABOUT</a></li>
+                <li><a href="product.html" class="nav-link block hover:text-white transition-colors" data-page="product.html">PRODUCTS</a></li>
+                <li><a href="service.html" class="nav-link block hover:text-white transition-colors" data-page="service.html">SERVICES</a></li>
+            </ul>
+        </div>
     </header>
+    <main class="pt-20">
 
-    <main>
-
-        <!-- HERO SECTION (Replace Carousel) -->
-        <section class="hero">
-            <img src="79kings.jpg" alt="Seventy Nine Kings Store">
-            <div class="hero-text">
-                <p>Rule Your Style. Own the Streets.</p>
-                <a href="product.html" class="btn">Check Now</a>
+        <!-- HERO SECTION -->
+        <section class="relative h-[80vh] flex items-center justify-center bg-zinc-900 overflow-hidden">
+            <!-- Background Image Overlay -->
+            <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1523398002811-999aa8e95707?q=80&w=2070&auto=format&fit=crop')] bg-cover bg-center opacity-40"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-transparent"></div>
+            
+            <div class="relative z-10 text-center px-4 max-w-3xl mx-auto">
+                <h1 class="text-5xl md:text-7xl font-black uppercase tracking-tighter mb-4 text-white">Rule Your Style.<br>Own the Streets.</h1>
+                <p class="text-lg md:text-xl text-gray-300 mb-8 font-light">Curated vintage and heavyweight streetwear dropped weekly.</p>
+                <a href="product.html" class="inline-block bg-white text-black font-bold uppercase tracking-wider py-4 px-8 hover:bg-brand hover:text-white transition-all duration-300 transform hover:-translate-y-1">
+                    Shop The Drop
+                </a>
             </div>
         </section>
 
-        <section class="featured-section">
+        <!-- FEATURED CATEGORIES (New Section) -->
+        <section class="py-20 px-6 max-w-7xl mx-auto">
+            <h2 class="text-3xl font-bold uppercase tracking-tight mb-10 border-l-4 border-brand pl-4">The Archives</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Category 1 -->
+                <div class="group relative h-80 bg-zinc-800 overflow-hidden cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?q=80&w=1000&auto=format&fit=crop" alt="Vintage Tees" class="object-cover w-full h-full opacity-60 group-hover:opacity-100 group-hover:scale-105 transition duration-500">
+                    <div class="absolute bottom-6 left-6">
+                        <h3 class="text-2xl font-bold text-white uppercase">Vintage Tees</h3>
+                    </div>
+                </div>
+                <!-- Category 2 -->
+                <div class="group relative h-80 bg-zinc-800 overflow-hidden cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?q=80&w=1000&auto=format&fit=crop" alt="Oversized Hoodies" class="object-cover w-full h-full opacity-60 group-hover:opacity-100 group-hover:scale-105 transition duration-500">
+                    <div class="absolute bottom-6 left-6">
+                        <h3 class="text-2xl font-bold text-white uppercase">Heavy Hoodies</h3>
+                    </div>
+                </div>
+                <!-- Category 3 -->
+                <div class="group relative h-80 bg-zinc-800 overflow-hidden cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1622470953794-aa9c70b0fb9d?q=80&w=1000&auto=format&fit=crop" alt="Cargo Pants" class="object-cover w-full h-full opacity-60 group-hover:opacity-100 group-hover:scale-105 transition duration-500">
+                    <div class="absolute bottom-6 left-6">
+                        <h3 class="text-2xl font-bold text-white uppercase">Cargo & Denim</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-    <div class="featured-content">
-        <h2>Our Stores</h2>
-        <p>
-            Visit our growing locations in San Juan, Batangas. Each store offers a unique
-            selection of curated thrift and streetwear pieces.
-        </p>
-    </div>
+        <!-- LOCATIONS SECTION -->
+        <section class="py-20 bg-zinc-900 border-t border-zinc-800">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="mb-12 md:w-2/3">
+                    <h2 class="text-3xl font-bold uppercase tracking-tight mb-4 border-l-4 border-brand pl-4">Our Territories</h2>
+                    <p class="text-gray-400 text-lg">
+                        Visit our growing locations in San Juan, Batangas. Each store offers a unique selection of curated thrift and streetwear pieces. Pull up.
+                    </p>
+                </div>
 
-    <!-- STORE 1 -->
-    <div class="store-block">
-        <h3>Second Branch – San Juan, Batangas</h3>
-        <p>
-            Our second store brings the same bold streetwear energy with fresh weekly drops.
-            A perfect spot for finding rare and stylish pieces.
-        </p>
-        <iframe 
-            src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d1035.2433467297133!2d121.39300763512489!3d13.826999220597326!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sph!4v1776408571022!5m2!1sen!2sph" 
-            width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy">
-        </iframe>
-    </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    <!-- STORE 1 -->
+                    <div class="bg-zinc-950 p-6 border border-zinc-800 hover:border-zinc-700 transition-colors">
+                        <h3 class="text-xl font-bold text-white mb-2 uppercase">Main Store</h3>
+                        <p class="text-brand text-sm mb-4">Maraykit, San Juan, Batangas</p>
+                        <p class="text-gray-400 mb-6 text-sm">
+                            This is the original home of 79 KINGS. Discover our widest collection of vintage, oversized, and statement pieces in one place.
+                        </p>
+                        <div class="w-full h-64 bg-zinc-800 relative">
+                            <iframe 
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1290.0961162573135!2d121.38749950363618!3d13.82560197828477!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x33bd396e0ab348e1%3A0xc812b9faf9a4dcf9!2s79%20Kings%20Thrift%20Shop!5e0!3m2!1sen!2sph!4v1776408665849!5m2!1sen!2sph" 
+                                class="absolute top-0 left-0 w-full h-full border-0 grayscale hover:grayscale-0 transition duration-300" allowfullscreen="" loading="lazy">
+                            </iframe>
+                        </div>
+                    </div>
 
-    <!-- STORE 2 -->
-    <div class="store-block">
-        <h3>Main Store – Maraykit, San Juan, Batangas</h3>
-        <p>
-            This is the original home of 79 KINGS. Discover our widest collection of vintage,
-            oversized, and statement streetwear pieces in one place.
-        </p>
-        <iframe 
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1290.0961162573135!2d121.38749950363618!3d13.82560197828477!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x33bd396e0ab348e1%3A0xc812b9faf9a4dcf9!2s79%20Kings%20Thrift%20Shop!5e0!3m2!1sen!2sph!4v1776408665849!5m2!1sen!2sph" 
-            width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy">
-        </iframe>
-    </div>
+                    <!-- STORE 2 -->
+                    <div class="bg-zinc-950 p-6 border border-zinc-800 hover:border-zinc-700 transition-colors">
+                        <h3 class="text-xl font-bold text-white mb-2 uppercase">Second Branch</h3>
+                        <p class="text-brand text-sm mb-4">San Juan, Batangas</p>
+                        <p class="text-gray-400 mb-6 text-sm">
+                            Our second store brings the same bold streetwear energy with fresh weekly drops. A perfect spot for finding rare items.
+                        </p>
+                        <div class="w-full h-64 bg-zinc-800 relative">
+                            <iframe 
+                                src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d1035.2433467297133!2d121.39300763512489!3d13.826999220597326!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sph!4v1776408571022!5m2!1sen!2sph" 
+                                class="absolute top-0 left-0 w-full h-full border-0 grayscale hover:grayscale-0 transition duration-300" allowfullscreen="" loading="lazy">
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-    <!-- SHOP BUTTON -->
-    <div class="shop-btn-container">
-        <a href="products.html" class="btn">Check Now</a>
-    </div>
+        <!-- NEWSLETTER SECTION (New Section) -->
+        <section class="py-24 bg-brand text-white text-center px-6">
+            <div class="max-w-2xl mx-auto">
+                <h2 class="text-4xl font-black uppercase mb-4 text-black">Get First Access</h2>
+                <p class="mb-8 font-medium">Join the 79 KINGS crew. We drop new heat every Friday. Be the first to know.</p>
+                <form class="flex flex-col sm:flex-row gap-2 justify-center">
+                    <input type="email" placeholder="ENTER YOUR EMAIL" class="px-6 py-4 bg-white text-black font-bold outline-none w-full sm:w-2/3 focus:ring-4 focus:ring-black/20" required>
+                    <button type="submit" class="px-8 py-4 bg-black text-white font-bold uppercase hover:bg-zinc-900 transition-colors">Join</button>
+                </form>
+            </div>
+        </section>
 
-</section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-zinc-950 py-12 border-t border-zinc-900">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div>
+                <div class="text-2xl font-black tracking-tighter text-white mb-4">79 KINGS<span class="text-brand">.</span></div>
+                <p class="text-gray-500 text-sm">Premium curated streetwear and vintage thrift located in San Juan, Batangas.</p>
+            </div>
+            <div class="flex flex-col space-y-2">
+                <h4 class="text-white font-bold uppercase mb-2">Explore</h4>
+                <a href="#" class="text-gray-500 hover:text-white transition-colors text-sm">Home</a>
+                <a href="#" class="text-gray-500 hover:text-white transition-colors text-sm">Shop All</a>
+                <a href="#" class="text-gray-500 hover:text-white transition-colors text-sm">Locations</a>
+                <a href="#" class="text-gray-500 hover:text-white transition-colors text-sm">Contact</a>
+            </div>
+            <div class="flex flex-col space-y-2">
+                <h4 class="text-white font-bold uppercase mb-2">Socials</h4>
+                <a href="#" class="text-gray-500 hover:text-brand transition-colors text-sm">Instagram</a>
+                <a href="#" class="text-gray-500 hover:text-brand transition-colors text-sm">Facebook</a>
+                <a href="#" class="text-gray-500 hover:text-brand transition-colors text-sm">TikTok</a>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-6 mt-12 pt-8 border-t border-zinc-900 text-center text-gray-600 text-xs">
+            &copy; 2026 79 KINGS Streetwear Thrift. All rights reserved.
+        </div>
+    </footer>
+<!-- Mobile Menu & Active Link Script -->
+    <!-- Mobile Menu & Active Link Script -->
+    <script>
+        // 1. Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // 2. Automatically Highlight Active Link
+        const currentPage = window.location.pathname.split("/").pop();
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        navLinks.forEach(link => {
+            // If the href matches the current page (or if it's the root and matches index.html)
+            if (link.getAttribute('data-page') === currentPage || (currentPage === "" && link.getAttribute('data-page') === "index.html")) {
+                link.classList.remove('text-gray-400');
+                link.classList.add('text-brand', 'text-white'); // Makes it bold and colored
+            }
+        });
+    </script>
+</body>
+</html>

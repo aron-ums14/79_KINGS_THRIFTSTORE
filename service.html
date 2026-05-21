@@ -1,92 +1,201 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Services | 79 KINGS</title>
-    <link rel="stylesheet" href="style.css">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="function.js"></script>
+    <!-- Customizing Tailwind Configuration for Brand Colors -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: '#ff4500', // Matches the accent color across the site
+                    }
+                }
+            }
+        }
+    </script>
 </head>
+<body class="bg-zinc-950 text-gray-100 font-sans antialiased selection:bg-brand selection:text-white">
 
-<body>
+   <!-- NAVIGATION -->
+    <header class="fixed w-full top-0 z-50 bg-zinc-950/80 backdrop-blur-md border-b border-zinc-800">
+        <nav class="max-w-7xl mx-auto px-6 lg:px-8 py-4 flex justify-between items-center">
+            <div class="text-2xl font-black tracking-tighter text-white">
+                <a href="index.html">79 KINGS<span class="text-brand">.</span></a>
+            </div>
+            
+            <!-- Desktop Menu -->
+            <ul class="hidden md:flex space-x-8 font-medium text-sm tracking-wide text-gray-400">
+                <li><a href="index.html" class="nav-link hover:text-white transition-colors" data-page="index.html">HOME</a></li>
+                <li><a href="about.html" class="nav-link hover:text-white transition-colors" data-page="about.html">ABOUT</a></li>
+                <li><a href="product.html" class="nav-link hover:text-white transition-colors" data-page="product.html">PRODUCTS</a></li>
+                <li><a href="service.html" class="nav-link hover:text-white transition-colors" data-page="service.html">SERVICES</a></li>
+            </ul>
 
-<header>
-    <nav>
-        <div class="logo">79 KINGS</div>
-        <ul class="nav-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="products.html">Products</a></li>
-            <li><a href="service.html" class="active">Services</a></li>
-        </ul>
-    </nav>
-</header>
+            <!-- Mobile Menu Hamburger Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-white focus:outline-none">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </nav>
 
-<main>
-
-    <section class="about-hero">
-        <h1>Our Services</h1>
-        <p>More than thrift — we provide style and experience.</p>
-    </section>
-
-    <section class="services-container">
-
-        <div class="service-card">
-            <h3>Curated Thrift Selection</h3>
-            <p>
-                We carefully handpick every item to ensure quality, style, and uniqueness.
-                Each drop is curated to match modern streetwear trends.
-            </p>
+        <!-- Mobile Menu Dropdown (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-zinc-950 border-b border-zinc-800 absolute w-full">
+            <ul class="flex flex-col px-6 py-4 space-y-4 font-medium text-sm tracking-wide text-gray-400">
+                <li><a href="index.html" class="nav-link block hover:text-white transition-colors" data-page="index.html">HOME</a></li>
+                <li><a href="about.html" class="nav-link block hover:text-white transition-colors" data-page="about.html">ABOUT</a></li>
+                <li><a href="product.html" class="nav-link block hover:text-white transition-colors" data-page="product.html">PRODUCTS</a></li>
+                <li><a href="service.html" class="nav-link block hover:text-white transition-colors" data-page="service.html">SERVICES</a></li>
+            </ul>
         </div>
+    </header>
+    <main class="pt-20">
 
-        <div class="service-card">
-            <h3>Weekly New Arrivals</h3>
-            <p>
-                Fresh stocks are released regularly. Visit our store or follow us online
-                to catch the latest drops before they sell out.
-            </p>
+        <!-- SERVICES HERO SECTION -->
+        <section class="py-20 px-6 text-center bg-zinc-900 border-b border-zinc-800">
+            <h1 class="text-5xl md:text-6xl font-black uppercase tracking-tighter mb-4 text-white">Our Services</h1>
+            <p class="text-lg text-gray-400 max-w-2xl mx-auto">More than just a thrift shop — we provide style, curation, and an unmatched streetwear experience.</p>
+        </section>
+
+        <!-- SERVICES GRID -->
+        <section class="max-w-7xl mx-auto px-6 py-20">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- Service 1 -->
+                <div class="bg-zinc-900 border border-zinc-800 p-8 hover:border-brand transition-colors duration-300 group">
+                    <div class="w-12 h-12 bg-zinc-950 border border-zinc-800 flex items-center justify-center mb-6 group-hover:bg-brand group-hover:border-brand transition-colors duration-300">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white uppercase mb-3">Curated Thrift Selection</h3>
+                    <p class="text-gray-400 leading-relaxed text-sm">
+                        We carefully handpick every item to ensure quality, style, and uniqueness. Each drop is curated to match modern streetwear trends and archive fashion.
+                    </p>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="bg-zinc-900 border border-zinc-800 p-8 hover:border-brand transition-colors duration-300 group">
+                    <div class="w-12 h-12 bg-zinc-950 border border-zinc-800 flex items-center justify-center mb-6 group-hover:bg-brand group-hover:border-brand transition-colors duration-300">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white uppercase mb-3">Weekly New Arrivals</h3>
+                    <p class="text-gray-400 leading-relaxed text-sm">
+                        Fresh stocks are released regularly. Visit our physical store or follow our online channels to catch the latest grails before they sell out.
+                    </p>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="bg-zinc-900 border border-zinc-800 p-8 hover:border-brand transition-colors duration-300 group">
+                    <div class="w-12 h-12 bg-zinc-950 border border-zinc-800 flex items-center justify-center mb-6 group-hover:bg-brand group-hover:border-brand transition-colors duration-300">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white uppercase mb-3">In-Store Experience</h3>
+                    <p class="text-gray-400 leading-relaxed text-sm">
+                        Enjoy a comfortable, organized, and vibey shopping space. Browse freely, listen to good music, and discover hidden gems on the racks.
+                    </p>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="bg-zinc-900 border border-zinc-800 p-8 hover:border-brand transition-colors duration-300 group">
+                    <div class="w-12 h-12 bg-zinc-950 border border-zinc-800 flex items-center justify-center mb-6 group-hover:bg-brand group-hover:border-brand transition-colors duration-300">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white uppercase mb-3">Affordable Streetwear</h3>
+                    <p class="text-gray-400 leading-relaxed text-sm">
+                        We offer stylish, high-quality statement pieces at budget-friendly price ranges, making top-tier fashion accessible to everyone in the streets.
+                    </p>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="bg-zinc-900 border border-zinc-800 p-8 hover:border-brand transition-colors duration-300 group lg:col-span-2">
+                    <div class="w-12 h-12 bg-zinc-950 border border-zinc-800 flex items-center justify-center mb-6 group-hover:bg-brand group-hover:border-brand transition-colors duration-300">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white uppercase mb-3">Online Updates & Reservations</h3>
+                    <p class="text-gray-400 leading-relaxed text-sm max-w-2xl">
+                        Can't make it to the store immediately? Stay updated through our official Facebook page. See a piece you like? Message us to reserve items before you drop by the physical store.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- FACEBOOK CTA SECTION -->
+        <section class="py-24 bg-brand text-black text-center px-6">
+            <div class="max-w-3xl mx-auto flex flex-col items-center">
+                <svg class="w-16 h-16 mb-6" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                </svg>
+                <h2 class="text-4xl font-black uppercase mb-4">Join the Community</h2>
+                <p class="mb-10 font-medium text-black/80 text-lg">Check out our latest drops, updates, and announcements on our official page.</p>
+                <a href="https://www.facebook.com/profile.php?id=61578450257388" target="_blank" class="inline-block px-10 py-4 bg-black text-white font-bold uppercase tracking-widest hover:bg-zinc-900 transition-all transform hover:-translate-y-1">
+                    Visit 79 KINGS on Facebook
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-zinc-950 py-12 border-t border-zinc-900">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div>
+                <div class="text-2xl font-black tracking-tighter text-white mb-4">79 KINGS<span class="text-brand">.</span></div>
+                <p class="text-gray-500 text-sm">Premium curated streetwear and vintage thrift located in San Juan, Batangas.</p>
+            </div>
+            <div class="flex flex-col space-y-2">
+                <h4 class="text-white font-bold uppercase mb-2">Explore</h4>
+                <a href="index.html" class="text-gray-500 hover:text-white transition-colors text-sm">Home</a>
+                <a href="product.html" class="text-gray-500 hover:text-white transition-colors text-sm">Products</a>
+                <a href="about.html" class="text-gray-500 hover:text-white transition-colors text-sm">About</a>
+            </div>
+            <div class="flex flex-col space-y-2">
+                <h4 class="text-white font-bold uppercase mb-2">Socials</h4>
+                <a href="https://www.facebook.com/profile.php?id=61578450257388" target="_blank" class="text-gray-500 hover:text-brand transition-colors text-sm">Facebook</a>
+                <a href="#" class="text-gray-500 hover:text-brand transition-colors text-sm">Instagram</a>
+                <a href="#" class="text-gray-500 hover:text-brand transition-colors text-sm">TikTok</a>
+            </div>
         </div>
-
-        <div class="service-card">
-            <h3>In-Store Shopping Experience</h3>
-            <p>
-                Enjoy a comfortable and organized shopping space where you can browse
-                freely and discover hidden gems.
-            </p>
+        <div class="max-w-7xl mx-auto px-6 mt-12 pt-8 border-t border-zinc-900 text-center text-gray-600 text-xs uppercase tracking-wide font-bold">
+            &copy; 2026 79 KINGS Streetwear Thrift. All rights reserved.
         </div>
+    </footer>
+<!-- Mobile Menu & Active Link Script -->
+    <script>
+        // 1. Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
 
-        <div class="service-card">
-            <h3>Affordable Streetwear</h3>
-            <p>
-                We offer stylish and high-quality pieces at budget-friendly price ranges,
-                making fashion accessible to everyone.
-            </p>
-        </div>
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
 
-        <div class="service-card">
-            <h3>Online Updates & Reservations</h3>
-            <p>
-                Stay updated through our Facebook page and reserve items before visiting
-                the store.
-            </p>
-        </div>
+        // 2. Automatically Highlight Active Link
+        const currentPage = window.location.pathname.split("/").pop();
+        const navLinks = document.querySelectorAll('.nav-link');
 
-    </section>
-
-    <!-- FACEBOOK SECTION -->
-    <section class="social-section">
-        <h2>Visit Our Official Page</h2>
-        <p>Check out our latest drops, updates, and announcements.</p>
-
-        <a href="https://www.facebook.com/profile.php?id=61578450257388" target="_blank" class="btn">
-            Visit 79 KINGS on Facebook
-        </a>
-    </section>
-
-</main>
-
-<footer>
-    <p>&copy; 2026 79 KINGS. Rule Your Style.</p>
-</footer>
-
+        navLinks.forEach(link => {
+            // If the href matches the current page (or if it's the root and matches index.html)
+            if (link.getAttribute('data-page') === currentPage || (currentPage === "" && link.getAttribute('data-page') === "index.html")) {
+                link.classList.remove('text-gray-400');
+                link.classList.add('text-brand', 'text-white'); // Makes it bold and colored
+            }
+        });
+    </script>
 </body>
 </html>

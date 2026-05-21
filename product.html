@@ -1,88 +1,236 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Products | 79 KINGS</title>
-    <link rel="stylesheet" href="style.css">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="function.js"></script>
+    <!-- Customizing Tailwind Configuration for Brand Colors -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: '#ff4500', // Matches the homepage accent color
+                    }
+                }
+            }
+        }
+    </script>
 </head>
+<body class="bg-zinc-950 text-gray-100 font-sans antialiased selection:bg-brand selection:text-white">
 
-<body>
+  <!-- NAVIGATION -->
+    <header class="fixed w-full top-0 z-50 bg-zinc-950/80 backdrop-blur-md border-b border-zinc-800">
+        <nav class="max-w-7xl mx-auto px-6 lg:px-8 py-4 flex justify-between items-center">
+            <div class="text-2xl font-black tracking-tighter text-white">
+                <a href="index.html">79 KINGS<span class="text-brand">.</span></a>
+            </div>
+            
+            <!-- Desktop Menu -->
+            <ul class="hidden md:flex space-x-8 font-medium text-sm tracking-wide text-gray-400">
+                <li><a href="index.html" class="nav-link hover:text-white transition-colors" data-page="index.html">HOME</a></li>
+                <li><a href="about.html" class="nav-link hover:text-white transition-colors" data-page="about.html">ABOUT</a></li>
+                <li><a href="product.html" class="nav-link hover:text-white transition-colors" data-page="product.html">PRODUCTS</a></li>
+                <li><a href="service.html" class="nav-link hover:text-white transition-colors" data-page="service.html">SERVICES</a></li>
+            </ul>
 
-<header>
-    <nav>
-        <div class="logo">79 KINGS</div>
-        <ul class="nav-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="product.html" class="active">Products</a></li>
-            <li><a href="service.html" class="active">Services</a></li>
-        </ul>
-    </nav>
-</header>
+            <!-- Mobile Menu Hamburger Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-white focus:outline-none">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </nav>
 
-<main>
+        <!-- Mobile Menu Dropdown (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-zinc-950 border-b border-zinc-800 absolute w-full">
+            <ul class="flex flex-col px-6 py-4 space-y-4 font-medium text-sm tracking-wide text-gray-400">
+                <li><a href="index.html" class="nav-link block hover:text-white transition-colors" data-page="index.html">HOME</a></li>
+                <li><a href="about.html" class="nav-link block hover:text-white transition-colors" data-page="about.html">ABOUT</a></li>
+                <li><a href="product.html" class="nav-link block hover:text-white transition-colors" data-page="product.html">PRODUCTS</a></li>
+                <li><a href="service.html" class="nav-link block hover:text-white transition-colors" data-page="service.html">SERVICES</a></li>
+            </ul>
+        </div>
+    </header>
 
-    <section class="about-hero">
-        <h1>The Collection</h1>
-        <p>Browse our latest thrift finds. Prices vary per item.</p>
-    </section>
+    <main class="pt-20">
 
-    <div class="products-grid">
+        <!-- PRODUCTS HERO SECTION -->
+        <section class="py-20 px-6 text-center bg-zinc-900 border-b border-zinc-800">
+            <h1 class="text-5xl md:text-6xl font-black uppercase tracking-tighter mb-4 text-white">The Collection</h1>
+            <p class="text-lg text-gray-400 max-w-2xl mx-auto">Browse our latest streetwear and thrift finds. Heavyweight fabrics, vintage washes, and curated grails. Prices vary per item.</p>
+        </section>
 
-        <article class="product-card">
-            <img src="image product/brandedclothes.jpg" alt="Branded Clothes">
-            <h3 class="product-title">Branded Clothes</h3>
-            <span class="price">₱350</span>
-        </article>
+        <!-- FILTER BAR (New Feature) -->
+        <section class="max-w-7xl mx-auto px-6 py-8 border-b border-zinc-900 flex flex-wrap gap-4 items-center justify-between">
+            <div class="flex flex-wrap gap-2">
+                <button class="px-6 py-2 bg-white text-black font-bold uppercase text-sm hover:bg-brand hover:text-white transition-colors">All</button>
+                <button class="px-6 py-2 bg-zinc-900 text-gray-400 font-bold uppercase text-sm hover:bg-zinc-800 hover:text-white transition-colors border border-zinc-800">Outerwear</button>
+                <button class="px-6 py-2 bg-zinc-900 text-gray-400 font-bold uppercase text-sm hover:bg-zinc-800 hover:text-white transition-colors border border-zinc-800">Tops</button>
+                <button class="px-6 py-2 bg-zinc-900 text-gray-400 font-bold uppercase text-sm hover:bg-zinc-800 hover:text-white transition-colors border border-zinc-800">Bottoms</button>
+                <button class="px-6 py-2 bg-zinc-900 text-gray-400 font-bold uppercase text-sm hover:bg-zinc-800 hover:text-white transition-colors border border-zinc-800">Footwear</button>
+            </div>
+            
+            <div class="flex items-center space-x-2">
+                <span class="text-sm font-bold text-gray-500 uppercase">Sort By:</span>
+                <select class="bg-zinc-900 border border-zinc-800 text-white text-sm py-2 px-4 focus:outline-none focus:border-brand">
+                    <option>Latest Drops</option>
+                    <option>Price: Low to High</option>
+                    <option>Price: High to Low</option>
+                </select>
+            </div>
+        </section>
 
-        <article class="product-card">
-            <img src="image product/brandedjacket.jpg" alt="Branded Jacket">
-            <h3 class="product-title">Branded Jacket</h3>
-            <span class="price">₱280 - ₱3500</span>
-            <span class="price">Price Range Depend</span>
-        </article>
+        <!-- PRODUCT GRID -->
+        <section class="max-w-7xl mx-auto px-6 py-16">
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
 
-        <article class="product-card">
-            <img src="image product/caps.jpg" alt="Bags">
-            <h3 class="product-title">Bags & Accessories</h3>
-            <span class="price">₱350</span>
-        </article>
+                <!-- ITEM 1 -->
+                <article class="group relative bg-zinc-900 border border-zinc-800 hover:border-brand transition-colors duration-300 flex flex-col">
+                    <div class="relative w-full aspect-square overflow-hidden bg-zinc-800">
+                        <!-- Replace src with "image product/brandedclothes.jpg" for local use -->
+                        <img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?q=80&w=800&auto=format&fit=crop" alt="Branded Clothes" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500 opacity-80 group-hover:opacity-100">
+                        <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <button class="bg-white text-black font-bold uppercase px-6 py-3 text-sm hover:bg-brand hover:text-white transition-colors">Quick View</button>
+                        </div>
+                    </div>
+                    <div class="p-5 flex-grow flex flex-col justify-between">
+                        <h3 class="text-lg font-bold text-white uppercase mb-2">Branded Clothes</h3>
+                        <span class="text-brand font-mono font-bold text-xl">₱350</span>
+                    </div>
+                </article>
 
-        <article class="product-card">
-            <img src="image product/femaleclothes.jpg" alt="Pants">
-            <h3 class="product-title">Pants & Bottoms</h3>
-            <span class="price">₱200 – ₱500</span>
-            <span class="price">Price Range Depend</span>
-        </article>
+                <!-- ITEM 2 -->
+                <article class="group relative bg-zinc-900 border border-zinc-800 hover:border-brand transition-colors duration-300 flex flex-col">
+                    <div class="relative w-full aspect-square overflow-hidden bg-zinc-800">
+                        <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?q=80&w=800&auto=format&fit=crop" alt="Branded Jacket" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500 opacity-80 group-hover:opacity-100">
+                    </div>
+                    <div class="p-5 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold text-white uppercase mb-2">Branded Jacket</h3>
+                            <p class="text-xs text-gray-500 mb-2 uppercase">Depends on condition/rarity</p>
+                        </div>
+                        <span class="text-brand font-mono font-bold text-xl">₱280 - ₱3,500</span>
+                    </div>
+                </article>
 
-        <article class="product-card">
-            <img src="image product/shoes.jpg" alt="Outerwear">
-            <h3 class="product-title">Shoes</h3>
-            <span class="price">₱1,800 – ₱3,000</span>
-             <span class="price">Price Range Depend</span>
-        </article>
+                <!-- ITEM 3 -->
+                <article class="group relative bg-zinc-900 border border-zinc-800 hover:border-brand transition-colors duration-300 flex flex-col">
+                    <div class="relative w-full aspect-square overflow-hidden bg-zinc-800">
+                        <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?q=80&w=800&auto=format&fit=crop" alt="Bags & Accessories" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500 opacity-80 group-hover:opacity-100">
+                    </div>
+                    <div class="p-5 flex-grow flex flex-col justify-between">
+                        <h3 class="text-lg font-bold text-white uppercase mb-2">Bags & Accessories</h3>
+                        <span class="text-brand font-mono font-bold text-xl">₱350</span>
+                    </div>
+                </article>
 
-        <article class="product-card">
-            <img src="image product/thriftclothes.jpg" alt="Thrift">
-            <h3 class="product-title">Thrift Clothes</h3>
-            <span class="price">₱150 – ₱400</span>
-            <span class="price">Price Range Depend</span>
-            <span class="price">Variant Types Clothes</span>
-        </article>
+                <!-- ITEM 4 -->
+                <article class="group relative bg-zinc-900 border border-zinc-800 hover:border-brand transition-colors duration-300 flex flex-col">
+                    <div class="relative w-full aspect-square overflow-hidden bg-zinc-800">
+                        <img src="https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?q=80&w=800&auto=format&fit=crop" alt="Pants & Bottoms" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500 opacity-80 group-hover:opacity-100">
+                    </div>
+                    <div class="p-5 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold text-white uppercase mb-2">Pants & Bottoms</h3>
+                            <p class="text-xs text-gray-500 mb-2 uppercase">Denim, Cargo, & Sweatpants</p>
+                        </div>
+                        <span class="text-brand font-mono font-bold text-xl">₱200 - ₱500</span>
+                    </div>
+                </article>
 
-        <article class="product-card">
-            <img src="image product/pants.jpg" alt="pants">
-            <h3 class="product-title">Pants</h3>
-            <span class="price">₱400</span>
-        </article>
-    </div>
+                <!-- ITEM 5 -->
+                <article class="group relative bg-zinc-900 border border-zinc-800 hover:border-brand transition-colors duration-300 flex flex-col">
+                    <div class="relative w-full aspect-square overflow-hidden bg-zinc-800">
+                        <img src="https://images.unsplash.com/photo-1608231387042-66d1773070a5?q=80&w=800&auto=format&fit=crop" alt="Shoes" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500 opacity-80 group-hover:opacity-100">
+                    </div>
+                    <div class="p-5 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold text-white uppercase mb-2">Shoes / Sneakers</h3>
+                            <p class="text-xs text-gray-500 mb-2 uppercase">Condition and brand varies</p>
+                        </div>
+                        <span class="text-brand font-mono font-bold text-xl">₱1,800 - ₱3,000</span>
+                    </div>
+                </article>
 
-</main>
+                <!-- ITEM 6 -->
+                <article class="group relative bg-zinc-900 border border-zinc-800 hover:border-brand transition-colors duration-300 flex flex-col">
+                    <div class="relative w-full aspect-square overflow-hidden bg-zinc-800">
+                        <img src="https://images.unsplash.com/photo-1520975954732-57dd22299614?q=80&w=800&auto=format&fit=crop" alt="Thrift Clothes" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500 opacity-80 group-hover:opacity-100">
+                    </div>
+                    <div class="p-5 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-lg font-bold text-white uppercase mb-2">Thrift Clothes</h3>
+                            <p class="text-xs text-gray-500 mb-2 uppercase">Variant types of clothes</p>
+                        </div>
+                        <span class="text-brand font-mono font-bold text-xl">₱150 - ₱400</span>
+                    </div>
+                </article>
 
-<footer>
-    <p>&copy; 2026 79 KINGS. Rule Your Style.</p>
-</footer>
+                <!-- ITEM 7 -->
+                <article class="group relative bg-zinc-900 border border-zinc-800 hover:border-brand transition-colors duration-300 flex flex-col">
+                    <div class="relative w-full aspect-square overflow-hidden bg-zinc-800">
+                        <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=800&auto=format&fit=crop" alt="Pants" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-500 opacity-80 group-hover:opacity-100">
+                    </div>
+                    <div class="p-5 flex-grow flex flex-col justify-between">
+                        <h3 class="text-lg font-bold text-white uppercase mb-2">Vintage Trousers</h3>
+                        <span class="text-brand font-mono font-bold text-xl">₱400</span>
+                    </div>
+                </article>
 
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-zinc-950 py-12 border-t border-zinc-900 mt-20">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div>
+                <div class="text-2xl font-black tracking-tighter text-white mb-4">79 KINGS<span class="text-brand">.</span></div>
+                <p class="text-gray-500 text-sm">Premium curated streetwear and vintage thrift located in San Juan, Batangas.</p>
+            </div>
+            <div class="flex flex-col space-y-2">
+                <h4 class="text-white font-bold uppercase mb-2">Explore</h4>
+                <a href="index.html" class="text-gray-500 hover:text-white transition-colors text-sm">Home</a>
+                <a href="product.html" class="text-gray-500 hover:text-white transition-colors text-sm">Products</a>
+                <a href="about.html" class="text-gray-500 hover:text-white transition-colors text-sm">About</a>
+            </div>
+            <div class="flex flex-col space-y-2">
+                <h4 class="text-white font-bold uppercase mb-2">Socials</h4>
+                <a href="#" class="text-gray-500 hover:text-brand transition-colors text-sm">Instagram</a>
+                <a href="#" class="text-gray-500 hover:text-brand transition-colors text-sm">Facebook</a>
+                <a href="#" class="text-gray-500 hover:text-brand transition-colors text-sm">TikTok</a>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-6 mt-12 pt-8 border-t border-zinc-900 text-center text-gray-600 text-xs uppercase tracking-wide font-bold">
+            &copy; 2026 79 KINGS Streetwear Thrift. All rights reserved.
+        </div>
+    </footer>
+<!-- Mobile Menu & Active Link Script -->
+    <script>
+        // 1. Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // 2. Automatically Highlight Active Link
+        const currentPage = window.location.pathname.split("/").pop();
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        navLinks.forEach(link => {
+            // If the href matches the current page (or if it's the root and matches index.html)
+            if (link.getAttribute('data-page') === currentPage || (currentPage === "" && link.getAttribute('data-page') === "index.html")) {
+                link.classList.remove('text-gray-400');
+                link.classList.add('text-brand', 'text-white'); // Makes it bold and colored
+            }
+        });
+    </script>
 </body>
 </html>
